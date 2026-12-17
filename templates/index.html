@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ data.name }} | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- HERO SECTION (Dark Navy-Purple Gradient Matching Reference) -->
+  <header class="hero">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="hero-tag">{{ data.role }} 🎓</p>
+        <h1 class="hero-title">
+          Hi, I’m<br />
+          <span class="gradient-name">{{ data.name }}</span>
+        </h1>
+        <p class="hero-subtitle">
+          MCA student at <strong>{{ data.college }}</strong>. I build clean, responsive web applications and love turning ideas into real-world solutions.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-gradient">Explore My Work &rarr;</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+
+        <div class="hero-social">
+          <span>Connect with me</span>
+          <div class="social-icons">
+            <a href="https://github.com/" target="_blank" aria-label="GitHub">GH</a>
+            <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn">in</a>
+            <a href="mailto:{{ data.email }}" aria-label="Email">@</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developer Workspace Illustration Card (Styled like reference hero scene) -->
+      <div class="hero-visual">
+        <div class="float-chip chip-brace-1">{ }</div>
+        <div class="float-chip chip-code">&lt;/&gt;</div>
+        <div class="float-chip chip-brace-2">{ }</div>
+        <div class="desk-scene">
+          <div class="code-window">
+            <div class="window-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <pre><code><span class="c-purple">def</span> <span class="c-cyan">build_future</span>():
+    name = <span class="c-green">"Aishwarya S"</span>
+    role = <span class="c-green">"MCA Developer"</span>
+    stack = [<span class="c-orange">"Python"</span>, <span class="c-orange">"FastAPI"</span>]
+    <span class="c-purple">return</span> <span class="c-green">"Creative Solutions"</span></code></pre>
+          </div>
+
+          <div class="avatar-badge">
+            <div class="avatar-circle">AS</div>
+            <div>
+              <strong>{{ data.name }}</strong>
+              <small>MCA • SIGC Trichy</small>
+            </div>
+          </div>
+
+          <div class="book-stack">
+            <span class="book b-html">HTML</span>
+            <span class="book b-css">CSS</span>
+            <span class="book b-js">JS</span>
+            <span class="book b-py">FastAPI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LIGHT CONTENT AREA -->
+  <main class="light-bg">
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section container">
+      <div class="about-grid">
+        <div class="about-avatar-card">
+          <div class="avatar-portrait">
+            <div class="portrait-ring">
+              <span class="portrait-initials">AS</span>
+            </div>
+            <p class="portrait-caption">{{ data.name }}</p>
+            <span class="portrait-sub">MCA Student • SIGC</span>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-pill">ABOUT ME</span>
+          <h2>Get to know me!</h2>
+          <p class="about-bio">{{ data.bio }}</p>
+
+          <ul class="info-list">
+            <li><strong>Name:</strong> {{ data.name }}</li>
+            <li><strong>Class:</strong> MCA</li>
+            <li><strong>College:</strong> {{ data.college }}</li>
+            <li><strong>Location:</strong> {{ data.location }}</li>
+            <li><strong>Email:</strong> {{ data.email }}</li>
+            <li><strong>Languages:</strong> {{ data.languages }}</li>
+          </ul>
+        </div>
+
+        <div class="stats-grid">
+          {% for stat in data.stats %}
+          <div class="stat-card stat-{{ stat.color }}">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section container text-center">
+      <span class="section-pill">MY SKILLS</span>
+      <h2 class="section-heading">Technologies I Work With</h2>
+
+      <div class="skills-row">
+        {% for skill in data.skills %}
+        <div class="skill-card">
+          <i class="{{ skill.icon }}"></i>
+          <span>{{ skill.name }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="section container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-pill">FEATURED PROJECTS</span>
+          <h2 class="section-heading">Some of My Recent Work</h2>
+        </div>
+        <a href="#contact" class="btn btn-sm-purple">Collaborate &rarr;</a>
+      </div>
+
+      <div class="projects-grid">
+        {% for project in data.projects %}
+        <article class="project-card">
+          <div class="project-thumb thumb-{{ project.theme }}">
+            <span class="thumb-badge">{{ project.badge }}</span>
+            <div class="thumb-ui">
+              <div class="thumb-bar"></div>
+              <div class="thumb-boxes">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <div class="project-footer">
+              <div class="tag-group">
+                {% for tag in project.tags %}
+                <span class="tech-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+              <a href="{{ project.github }}" target="_blank" class="icon-link" title="View Project">&#8599;</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & EDUCATION -->
+    <section id="education" class="section container">
+      <div class="dual-grid">
+        <div>
+          <span class="section-pill">ACHIEVEMENTS</span>
+          <h2 class="section-heading-sm">Highlights</h2>
+          <div class="card-surface">
+            {% for item in data.achievements %}
+            <div class="achievement-row">
+              <div class="ach-dot" data-color="{{ item.color }}"></div>
+              <div>
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.detail }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <span class="section-pill">EDUCATION</span>
+          <h2 class="section-heading-sm">Academic Journey</h2>
+          <div class="timeline">
+            {% for edu in data.education %}
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <h4>{{ edu.degree }}</h4>
+              <p class="edu-school">{{ edu.school }}</p>
+              <small class="edu-year">{{ edu.year }}</small>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section container text-center">
+      <span class="section-pill">TESTIMONIALS</span>
+      <h2 class="section-heading">What People Say</h2>
+
+      <div class="testimonials-grid">
+        {% for t in data.testimonials %}
+        <div class="testimonial-card">
+          <div class="quote-mark">“</div>
+          <p class="quote-text">{{ t.quote }}</p>
+          <div class="quote-author">
+            <div class="mini-avatar">{{ t.author[0] }}</div>
+            <div>
+              <strong>{{ t.author }}</strong>
+              <small>{{ t.role }}</small>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ARTICLES SECTION -->
+    <section id="articles" class="section container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-pill">FROM MY BLOG</span>
+          <h2 class="section-heading">Latest Articles</h2>
+        </div>
+        <a href="#contact" class="btn btn-sm-purple">Read More &rarr;</a>
+      </div>
+
+      <div class="articles-grid">
+        {% for art in data.articles %}
+        <article class="article-card">
+          <div class="article-banner">
+            <span class="article-tag">{{ art.tag }}</span>
+          </div>
+          <div class="article-body">
+            <small class="article-date">{{ art.date }}</small>
+            <h3>{{ art.title }}</h3>
+            <p>{{ art.excerpt }}</p>
+            <a href="#contact" class="read-link">Read More &rarr;</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONTACT SECTION (Vibrant Purple-Blue Gradient Matching Reference) -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="contact-pill">LET'S CONNECT</span>
+        <h2>Have a project in mind?</h2>
+        <p>Let’s build something great together! Feel free to reach out for internships, collaborations, or academic projects.</p>
+
+        <ul class="contact-details">
+          <li>✉ {{ data.email }}</li>
+          <li>☎ {{ data.phone }}</li>
+          <li>📍 {{ data.college }}, {{ data.location }}</li>
+        </ul>
+      </div>
+
+      <div class="contact-form-card">
+        <form id="contactForm">
+          <div class="form-row">
+            <input type="text" id="name" name="name" placeholder="Your Name" required />
+            <input type="email" id="email" name="email" placeholder="Your Email" required />
+          </div>
+          <input type="text" id="subject" name="subject" placeholder="Subject" required />
+          <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-gradient full-width" id="submitBtn">
+            Send Message &rarr;
+          </button>
+          <p id="formStatus" class="form-status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <strong>&lt;/&gt; {{ data.name }}</strong>
+        <p>MCA • {{ data.college }}</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="copyright">© 2026 {{ data.name }}. Built with HTML, CSS, JS &amp; FastAPI.</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
+```[cite: 5, 7, 8]
